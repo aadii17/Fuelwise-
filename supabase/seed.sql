@@ -1,0 +1,86 @@
+-- Starter reference data. Macro values are typical home-style estimates per serving,
+-- good enough for tracking; refine against IFCT / USDA later.
+
+insert into public.foods
+  (name, aliases, serving_desc, serving_g, calories, protein_g, carbs_g, fat_g, fiber_g, is_veg, contains_egg)
+values
+  -- Breads & grains
+  ('Chapati', '{roti,phulka}', '1 medium', 40, 110, 3.2, 18, 2.8, 2.7, true, false),
+  ('Plain paratha', '{paratha}', '1 medium', 60, 180, 4, 25, 7, 2.5, true, false),
+  ('Aloo paratha', '{}', '1 medium', 100, 260, 5, 36, 10, 3, true, false),
+  ('White rice (cooked)', '{rice,chawal}', '1 cup', 150, 195, 4, 42, 0.4, 0.6, true, false),
+  ('Brown rice (cooked)', '{}', '1 cup', 150, 165, 3.8, 34, 1.3, 2.7, true, false),
+  ('Veg pulao', '{pulao}', '1 cup', 150, 210, 4, 35, 6, 2, true, false),
+  ('Khichdi', '{}', '1 cup', 200, 230, 8, 38, 5, 4, true, false),
+  ('Oats (dry)', '{oatmeal}', '40 g', 40, 150, 5, 27, 2.5, 4, true, false),
+  -- South Indian & breakfast
+  ('Idli', '{}', '1 piece', 40, 55, 1.8, 11, 0.3, 0.6, true, false),
+  ('Plain dosa', '{dosa}', '1 medium', 80, 165, 4, 27, 4, 1, true, false),
+  ('Masala dosa', '{}', '1 medium', 150, 350, 7, 47, 15, 3, true, false),
+  ('Sambar', '{}', '1 katori', 150, 110, 5, 15, 3, 4, true, false),
+  ('Upma', '{}', '1 cup', 150, 210, 5, 30, 8, 2.5, true, false),
+  ('Poha', '{}', '1 cup', 150, 240, 4.5, 40, 7, 2, true, false),
+  -- Dals & curries (veg)
+  ('Toor dal', '{dal,arhar dal}', '1 katori', 150, 150, 8, 20, 4, 4, true, false),
+  ('Rajma', '{rajma masala}', '1 katori', 150, 190, 9, 26, 5, 7, true, false),
+  ('Chole', '{chana masala,chickpea curry}', '1 katori', 150, 220, 9, 28, 8, 7, true, false),
+  ('Palak paneer', '{}', '1 katori', 150, 250, 11, 8, 19, 3, true, false),
+  ('Paneer butter masala', '{paneer makhani}', '1 katori', 150, 330, 12, 12, 26, 2, true, false),
+  ('Mixed veg sabzi', '{sabzi,mix veg}', '1 katori', 150, 120, 3, 12, 7, 4, true, false),
+  ('Aloo gobi', '{}', '1 katori', 150, 150, 3.5, 16, 8, 4, true, false),
+  ('Bhindi fry', '{bhindi,okra}', '1 katori', 100, 120, 2, 9, 9, 3.5, true, false),
+  ('Sprouts salad', '{sprouts,moong sprouts}', '1 cup', 100, 100, 7, 15, 1, 4, true, false),
+  -- Dairy
+  ('Paneer', '{cottage cheese}', '100 g', 100, 265, 18, 3.5, 20, 0, true, false),
+  ('Curd', '{dahi,yogurt}', '1 katori', 100, 60, 3.1, 4.7, 3.3, 0, true, false),
+  ('Raita', '{}', '1 katori', 100, 70, 3, 6, 3.5, 0.5, true, false),
+  ('Milk (toned)', '{milk,doodh}', '1 glass (250 ml)', 250, 145, 8, 12, 7.5, 0, true, false),
+  ('Masala chai', '{chai,tea}', '1 cup (150 ml)', 150, 90, 2.5, 13, 3, 0, true, false),
+  ('Sweet lassi', '{lassi}', '1 glass (250 ml)', 250, 230, 7, 36, 6, 0, true, false),
+  ('Ghee', '{}', '1 tsp', 5, 45, 0, 0, 5, 0, true, false),
+  -- Eggs
+  ('Boiled egg', '{egg,anda}', '1 large', 50, 78, 6.3, 0.6, 5.3, 0, false, true),
+  ('Egg bhurji', '{scrambled eggs}', '2 eggs', 120, 210, 13, 4, 16, 0.5, false, true),
+  -- Non-veg
+  ('Chicken curry', '{}', '1 katori', 150, 240, 20, 6, 15, 1, false, false),
+  ('Tandoori chicken', '{}', '150 g', 150, 220, 30, 3, 9, 0.5, false, false),
+  ('Grilled chicken breast', '{chicken breast}', '100 g', 100, 165, 31, 0, 3.6, 0, false, false),
+  ('Chicken biryani', '{biryani}', '1 plate', 250, 450, 20, 55, 16, 2, false, false),
+  ('Fish curry', '{}', '1 katori', 150, 200, 18, 5, 12, 1, false, false),
+  ('Mutton curry', '{}', '1 katori', 150, 300, 22, 5, 21, 1, false, false),
+  -- Snacks, fruit & extras
+  ('Samosa', '{}', '1 piece', 80, 260, 4, 26, 16, 2.5, true, false),
+  ('Roasted chana', '{}', '30 g', 30, 110, 6, 17, 2, 5, true, false),
+  ('Peanuts', '{moongphali}', '30 g', 30, 170, 7.5, 5, 14.5, 2.5, true, false),
+  ('Banana', '{kela}', '1 medium', 118, 105, 1.3, 27, 0.4, 3.1, true, false),
+  ('Apple', '{seb}', '1 medium', 180, 95, 0.5, 25, 0.3, 4.4, true, false),
+  ('Gulab jamun', '{}', '1 piece', 40, 150, 2, 22, 6, 0.3, true, false),
+  ('Whey protein', '{protein shake,whey}', '1 scoop', 30, 120, 24, 3, 1.5, 0, true, false);
+
+insert into public.exercises (name, muscle_group, equipment) values
+  ('Barbell bench press', 'Chest', 'Barbell'),
+  ('Dumbbell bench press', 'Chest', 'Dumbbell'),
+  ('Push-up', 'Chest', 'Bodyweight'),
+  ('Cable crossover', 'Chest', 'Cable'),
+  ('Barbell back squat', 'Legs', 'Barbell'),
+  ('Dumbbell goblet squat', 'Legs', 'Dumbbell'),
+  ('Bulgarian split squat', 'Legs', 'Dumbbell'),
+  ('Leg press', 'Legs', 'Machine'),
+  ('Romanian deadlift', 'Legs', 'Barbell'),
+  ('Walking lunge', 'Legs', 'Dumbbell'),
+  ('Calf raise', 'Legs', 'Machine'),
+  ('Deadlift', 'Back', 'Barbell'),
+  ('Lat pulldown', 'Back', 'Cable'),
+  ('Bent-over barbell row', 'Back', 'Barbell'),
+  ('Dumbbell row', 'Back', 'Dumbbell'),
+  ('Pull-up', 'Back', 'Bodyweight'),
+  ('Overhead press', 'Shoulders', 'Barbell'),
+  ('Dumbbell lateral raise', 'Shoulders', 'Dumbbell'),
+  ('Cable rear delt fly', 'Shoulders', 'Cable'),
+  ('Dumbbell biceps curl', 'Arms', 'Dumbbell'),
+  ('Hammer curl', 'Arms', 'Dumbbell'),
+  ('Triceps pushdown', 'Arms', 'Cable'),
+  ('Bench dips', 'Arms', 'Bodyweight'),
+  ('Plank', 'Core', 'Bodyweight'),
+  ('Hanging leg raise', 'Core', 'Bodyweight'),
+  ('Ab wheel rollout', 'Core', 'Ab wheel');

@@ -10,7 +10,7 @@ Built with **Expo + React Native + TypeScript**, so one codebase runs on Android
 - Expo SDK 58, React Native, TypeScript
 - Expo Router (file-based navigation, `src/app/`)
 - Nunito via `@expo-google-fonts/nunito`, `react-native-svg` for charts
-- Planned: Supabase (database, auth, AI functions), TanStack Query
+- Supabase (Postgres + row level security, auth); planned: AI edge functions, TanStack Query
 
 ## Run locally
 
@@ -18,6 +18,21 @@ Built with **Expo + React Native + TypeScript**, so one codebase runs on Android
 npm install
 npx expo start        # scan the QR code with Expo Go, or press w for web
 ```
+
+## Supabase setup
+
+1. Create a project at [supabase.com](https://supabase.com) and copy `.env.example` to `.env`
+   with the project URL and **publishable** key.
+2. Push the schema and starter data:
+
+```bash
+npx supabase login
+npx supabase link --project-ref <your-project-ref>
+npx supabase db push --include-seed
+```
+
+Schema lives in `supabase/migrations/`, starter foods and exercises in `supabase/seed.sql`.
+Every user table has row level security so users only ever see their own data.
 
 ## Build the Android APK
 
